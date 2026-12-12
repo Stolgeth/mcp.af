@@ -1,7 +1,7 @@
 # Updating mcp.af
 
 Use these instructions to update an existing mcp.af installation, including
-1.1.0 to 1.2.0. There is no automatic updater.
+1.2.0 to 1.3.0. There is no automatic updater.
 
 1. Download the new ZIP for your native OS and CPU from
    [the current release](https://github.com/Stolgeth/mcp.af/releases/latest).

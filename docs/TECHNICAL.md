@@ -1,4 +1,4 @@
-# Technical reference — mcp.af 1.2
+# Technical reference — mcp.af 1.3
 
 ## Installation and configuration
 
@@ -24,16 +24,29 @@ Any local MCP client supporting stdio can launch the extracted package. In its s
 | Tool | Work performed in one client call |
 |---|---|
 | `affinity_create_artboard_grid` | New document, N numbered artboards, editable centered text, full readback |
-| `affinity_inspect_document` | Bounded artboard/text inventory, UUID, history and permissions |
+| `affinity_inspect_document` | Artboards, nested layers, design values, session targets, font lookup and story pages |
+| `affinity_preview` | Full spread, isolated selection or a repeatable region as PNG |
+| `affinity_create_variants` | Editable copies at explicit offsets |
+| `affinity_pin_properties` | Replace or clear in-memory guards for design passes |
+| `affinity_apply_edits` | Preflight, apply, verify and optionally preview a revision |
+| `affinity_read_preamble` | Current scripting instructions, including after a late start |
 | `affinity_arrange_artboards` | Ordered grid, optional text centering, geometry and hierarchy verification |
 | `affinity_number_artboards` | Number existing fields, skip matching text, verify every target |
 | `affinity_correct_text` | Guarded batch corrections, linked-story grouping, exact readback |
 | `affinity_preview_artboard` | Cropped inline PNG via native export, temporary file cleanup |
-| `affinity_search_sdk` | Search the running app’s topic names and selected documentation bodies |
+| `affinity_search_sdk` | Rank design terms and live SDK symbols, or search selected topics |
 | `affinity_execute_native` | Original script arguments and output schema advertised by Affinity |
 | `affinity_status` | Cached connection/catalog status with freshness information |
 
 All upstream tools remain available, and unfamiliar future tool names are forwarded without a fixed allowlist. Resources, resource templates and prompts are proxied when exposed upstream. `execute_script` supports verified synchronous/promise execution and unchanged native mode. See [the skill's batch reference](batch-tools.md) for the optional shortcuts.
+
+## Co-design
+
+Inspect the selected objects with design view and compare matching context previews. Duplicate independent artwork before exploring directions. Read the actual property values, specify protected elements, dry-run the intended edits and verify readback. See [co-design examples](batch-tools.md#co-design-examples).
+
+Bridge-owned tools are discoverable before Affinity starts. Use the status capability flags to check availability. A tool appearing in the list does not guarantee upstream support. Document IDs and pins are session-specific. The current assistant connection holds pins in memory, and only the design edit tool enforces them.
+
+## Artboard example
 
 Create the common 57-board layout with one call:
 

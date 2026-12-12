@@ -95,7 +95,7 @@ For a future mcp.af update, use the same --codex-home and permanent root as
 your existing mcp.af installation. See UPDATING.md in the desktop package or
 docs/UPDATING.md in the source repository. Version 1.0 is the first public release.
 
-The adapter/runtime live under releases/1.2.0-OS-CPU. The installer generates a
+The adapter/runtime live under releases/1.3.0-OS-CPU. The installer generates a
 dedicated marketplace called stolgeth-mcp-af, containing mcp-af.
 It calls codex plugin marketplace add, then codex plugin add; it does not replace
 the user's personal marketplace or rewrite config.toml itself. Every CLI call,
@@ -151,8 +151,4 @@ Affinity itself, documents, saved scripts and other plugins are untouched.
 
 ## Platform status
 
-Native operation has been tested on Windows x64, Windows ARM64 and macOS Apple
-Silicon. This build environment runs the Windows x64 automated/local checks;
-the maintainer confirms successful Windows ARM64 and macOS native-device tests.
-See VALIDATION.md for evidence and scope. These ZIPs contain no signed graphical
-installer.
+Release 1.3.0 ran natively on Windows x64. Windows ARM64 and Apple Silicon packages received archive checks. See VALIDATION.md alongside the release for scope. The ZIPs contain no signed graphical installer.

@@ -1,13 +1,20 @@
-# mcp.af 1.2.0 validation
+# mcp.af 1.3.0 validation
 
-17 November 2026. Windows x64 native testing used Affinity 3.3.3.5004. The desktop ZIPs bundle Node 24.21.0.
+12 December 2026. Windows x64 native testing used Affinity 3.3.3.5004. The three desktop ZIPs bundle Node 24.21.0.
 
-| Check | Evidence |
+| Check | Scope |
 |---|---|
-| Automated suite | 25 test entries passed. Coverage includes cold recovery, page failure and retry, raw schema forwarding, SDK search, missing capabilities, SSE and Streamable HTTP, installer safeguards, Unicode story paging and duplicate node names. |
-| Native SDK and documents | Live checks passed for documentation search, native arguments, spread and selection inspection, nested children, raster and vector edits, PNG and SVG export, save and reopen. |
-| Artboards and text | The 57-board suite passed with 171 fields, targeted and linked-story corrections, Unicode, undo and redo, explicit history guards and cropped previews. |
-| Installation | The Windows installer completed a 1.1.0 to 1.2.0 upgrade in an isolated desktop profile. Registration, cache, retained prior release, repeat install and uninstall/reinstall were checked. |
-| Distribution | Public allowlist, archive contents, SHA-256, executable architecture, cross-platform common payload and private-source exclusion are checked during release preparation. |
+| Automated tests | 32 passed. Includes late startup without a second tool list, SSE and Streamable HTTP, missing capabilities, pagination, stale identities, Unicode, PNG crop pixels and installer safeguards. |
+| Co-design | In disposable Affinity documents, inspected selection, neighbors, paint and installed fonts. Created editable copies, moved a logo independently, transferred an image frame from A to B and undid the transfer. Verified the logo move and unchanged source. |
+| Edits | Tested fill, stroke, weight, opacity, transforms, protected properties, dry run, stale-value refusal, font family, italics, size and tracking. Verified native artboard duplication and grouped undo. |
+| Visual checks | Exercised isolated and contextual previews, repeated a region after edits, checked dimensions, history and selection. Existing spread, selection and artboard render paths also ran. |
+| SDK discovery | Live searches located gradient, tracking, kerning and text-on-path wrappers or examples in the first three results. Signature indexing is incremental and scoped to the current connection. |
+| Production fixtures | 57 artboards and 171 text fields, linked-story numbering refusal, controlled linked corrections, ordinary document save and reopen, existing script-library readback, editable and embedded SVG checks. |
+| Upgrade | Windows x64 test profile upgraded from 1.2.0. Checked registration, cached files, repeat installation, moved extraction, disabled plugin detection, wrong profile and uninstall/reinstall. |
+| Distributions | Windows x64, Windows ARM64 and Apple Silicon archives checked for SHA-256 integrity, CPU type, dependency notices, required assets, matching portable payloads and private-file exclusions. |
 
-The Windows ARM64 and macOS Apple Silicon packages receive archive checks. Native-device evidence on those targets comes from 1.0. The transport test uses a controlled Streamable HTTP server. Live Affinity testing used its SSE endpoint. Compatibility with additional Affinity builds depends on the native capabilities they expose.
+## Boundaries
+
+Only the Windows x64 build ran natively for 1.3.0. No second Affinity build, ARM64 device or separate ChatGPT-only installation was available. Earlier platform tests do not establish native coverage for this version. Tests use synthetic documents and do not cover every font, color profile, effect, shared resource or object type.
+
+The bridge checks advertised capabilities at runtime. Unsupported edits can require a custom script or manual work. Pins are connection-local guards for the design edit tool. History grouping is not a transaction. Inspect uncertain results before issuing further changes. PNG previews need Affinity filesystem permission. The packages are unsigned.

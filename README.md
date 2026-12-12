@@ -6,9 +6,9 @@
 
 **Independent MCP connector for Affinity. Built for Codex and compatible local ChatGPT workflows.**
 
-Turn instructions into actions inside Affinity. From arranging objects to correcting text across an entire document.
+Select a design in Affinity, compare editable variations and refine a detail without losing the changes you made by hand.
 
-**Describe the task. Let your assistant handle the steps.**
+**“Use the crop from A, keep B’s typography and leave my logo where I moved it.”**
 
 mcp.af connects a compatible local AI assistant to Affinity, allowing it to inspect documents, run scripts and perform edits. Your work stays in Affinity, using native objects and editable text.
 
@@ -33,27 +33,27 @@ Try asking:
 <img width="612" height="973" alt="Image showing capabilities" src="https://github.com/user-attachments/assets/bfa8e22c-431d-40b9-a7db-aa4a7f1189a2" />
 
 
-## mcp.af 1.2
+## mcp.af 1.3
 
 **Free for personal and commercial use.** Includes the connector, an Affinity workflow skill and agent-guided installation instructions. Each desktop ZIP also includes its native Node runtime and required dependencies; no separate Node.js, npm or Git installation is needed.
 
-Download the current **1.2.0** package below. These verified ZIPs are also available in the repository file list. Older releases are retained in the [release archive](https://github.com/Stolgeth/mcp.af/releases) for rollback.
+Download the current **1.3.0** package below. These verified ZIPs are also available in the repository file list. Older releases are retained in the [release archive](https://github.com/Stolgeth/mcp.af/releases) for rollback.
 
 | Package | Computer | Validation |
 |---|---|---|
-| [mcp.af-1.2.0-windows-x64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.2.0-windows-x64.zip) | Windows x64 | Windows x64 validation details below |
-| [mcp.af-1.2.0-windows-arm64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.2.0-windows-arm64.zip) | Windows ARM64 | Native 1.0 operation confirmed by maintainer; 1.2 archive verification |
-| [mcp.af-1.2.0-macos-arm64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.2.0-macos-arm64.zip) | Apple Silicon Mac | Native 1.0 operation confirmed by maintainer; 1.2 archive verification |
+| [mcp.af-1.3.0-windows-x64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.3.0-windows-x64.zip) | Windows x64 | Windows x64 validation details below |
+| [mcp.af-1.3.0-windows-arm64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.3.0-windows-arm64.zip) | Windows ARM64 | Native 1.0 operation confirmed by maintainer; 1.3 archive verification |
+| [mcp.af-1.3.0-macos-arm64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.3.0-macos-arm64.zip) | Apple Silicon Mac | Native 1.0 operation confirmed by maintainer; 1.3 archive verification |
 
-Compare downloads with [SHA256SUMS.txt](https://github.com/Stolgeth/mcp.af/releases/download/v1.2.0/SHA256SUMS.txt).
+Compare downloads with [SHA256SUMS.txt](https://github.com/Stolgeth/mcp.af/releases/download/v1.3.0/SHA256SUMS.txt).
 
 See [VALIDATION.md](VALIDATION.md) for the exact checks and remaining limits.
 
 GitHub also displays automatic **“Source code”** ZIP/tar.gz links. These are snapshots of this public repository, not the private development sources. The v1.0.0 snapshot contains documentation and branding; the current main branch also contains the packaged installation ZIPs. For installation, choose the Windows or Mac download above.
 
-## New in 1.2
+## New in 1.3
 
-Search the SDK documentation supplied by your running Affinity build. Inspect nested layers, selections and long stories with paginated results. Use native script parameters as exposed by the app. Discovery recovers when Affinity starts after the assistant, and upgrades preserve custom connection settings. See the [release notes](RELEASE-NOTES.md).
+Inspect artwork with its visual context, create editable copies and compare the same detail before and after a revision. Protect properties during a design pass and search the live SDK using design terms. The existing artboard and text tools remain available. See the [release notes](RELEASE-NOTES.md) and [co-design examples](docs/TECHNICAL.md#co-design).
 
 ## Install with your assistant
 
