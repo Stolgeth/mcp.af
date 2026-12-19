@@ -1,5 +1,13 @@
 # Affinity 3.3 SDK notes
 
+## Affinity 3.3.4.5118 Win32 and native Symbols
+
+- Use live MCP capabilities first. The tested SDK returned a GroupNode with a default description of Symbol. The editable layer name can differ. This is a label-based fallback. Other locales or builds may use different type descriptions. Check the returned group types and current SDK before interpreting an empty list.
+- Native duplication with the transform command preserved links, including after moving copies to another artboard. Editing a child fill with synchronization enabled updated every tested instance. The bridge checks structure and geometry without changing artwork to test propagation. It cannot infer per-property overrides.
+- No direct Add Symbol command was exposed in the tested SDK. Affinity's recorder explicitly rejected that operation. Do not start a macro, assume a group is a Symbol or use Computer Use automatically. Prepare the artwork in MCP, ask for one native Create and check the returned verification arguments.
+- Some live declaration reads intermittently returned File not found. MCP.AF retries that explicit documentation error once. The SDK search tool reports unavailable topics, keeps other matches and retries on explicit lookup. A completed scan can still have missing files.
+- Curve commands changed in 3.3.4. Read the current commands.js and geometry.js before using curve positions or split operations.
+
 ## Affinity 3.3.3 / mcp.af 1.1
 
 Observed on **Affinity 3.3.3.5004 Win32 (Oct 30 2026)**, tested 2 November 2026. This build reports SDK 0.1. Read version-matched live modules; availability of a wrapper alone does not prove an operation works.

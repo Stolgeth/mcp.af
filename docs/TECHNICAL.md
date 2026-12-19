@@ -1,4 +1,4 @@
-# Technical reference — mcp.af 1.3
+# Technical reference — mcp.af 1.4.0
 
 ## Installation and configuration
 
@@ -23,10 +23,18 @@ Any local MCP client supporting stdio can launch the extracted package. In its s
 
 | Tool | Work performed in one client call |
 |---|---|
+| `affinity_research` | Search live modules and optionally consult the shared hint service |
+| `affinity_build_vectors` | Create editable shapes, paths and artistic text |
+| `affinity_typeset` | Format exact Unicode ranges and whole-story paragraph styles |
+| `affinity_build_script` | Preview a native dialog script or save a reviewed definition and verify the source |
 | `affinity_create_artboard_grid` | New document, N numbered artboards, editable centered text, full readback |
 | `affinity_inspect_document` | Artboards, nested layers, design values, session targets, font lookup and story pages |
 | `affinity_preview` | Full spread, isolated selection or a repeatable region as PNG |
 | `affinity_create_variants` | Editable copies at explicit offsets |
+| `affinity_list_symbols` | Search native Symbol instances on the active spread by name or selection |
+| `affinity_place_symbol` | Duplicate a verified instance to absolute positions, optionally on a different artboard or layer |
+| `affinity_prepare_symbol` | Check and select the artwork for one native Create action |
+| `affinity_verify_symbol` | Check the replacement, selection, parent, geometry and history after Create |
 | `affinity_pin_properties` | Replace or clear in-memory guards for design passes |
 | `affinity_apply_edits` | Preflight, apply, verify and optionally preview a revision |
 | `affinity_read_preamble` | Current scripting instructions, including after a late start |
@@ -39,6 +47,22 @@ Any local MCP client supporting stdio can launch the extracted package. In its s
 | `affinity_status` | Cached connection/catalog status with freshness information |
 
 All upstream tools remain available, and unfamiliar future tool names are forwarded without a fixed allowlist. Resources, resource templates and prompts are proxied when exposed upstream. `execute_script` supports verified synchronous/promise execution and unchanged native mode. See [the skill's batch reference](batch-tools.md) for the optional shortcuts.
+
+## Creative workflows
+
+See [editable vector and typography examples](batch-tools.md#creative-tools) and the [dialog builder](scripts-and-brand-kit.md#configurable-dialogs). Use `affinity_research` for unfamiliar tasks. Its optional query stays local. Shared lookup sends only the preset question for the subject. Set `shared:false` to skip it. The bridge caches successful answers by subject for ten minutes in memory and discards them on a catalog reset. Confirm advice in live modules. Posting a hint or bug report is separate and requires permission.
+
+## Native Symbols
+
+Start with MCP. Check `affinity_status.upstream_symbol_tools` and live SDK topics for newer native commands. On Windows build 3.3.4.5118, the SDK exposed placed instances as groups with a built-in description of Symbol. This fallback depends on the type labels returned by the running build. Treat unknown labels as unconfirmed. The connector does not use a layer name as evidence, infer a common definition from names, or enumerate panel-only entries.
+
+Use the session and spread returned by `affinity_list_symbols`. Set `expected_history_position` to its `history_position`, choose the desired instance by `target`, and pass a `positions` array of up to 50 distinct top-left spread coordinates. For example, `[{"x":460,"y":40},{"x":620,"y":40}]` places two linked instances. Use `dry_run:true` first. The default destination is the original parent. Changing parent requires the `destination` target from design inspection and takes one extra undo step. If any verification fails, inspect the document before continuing.
+
+For new artwork, inspect the object or group and pass the same identity fields to `affinity_prepare_symbol`. The selection step returns `created:false`. In builds without a native MCP or SDK action, the user presses Create once in the Symbols panel. Pass `verify_args` unchanged to `affinity_verify_symbol` before using the instance. The recorder rejected Add symbol on the tested build. Manual creation does not require desktop automation.
+
+Only opt into `allow_symbol_sync` for intended edits to shared children. Native sync and partial overrides control propagation. The placement postcondition checks geometry, structure and instance type without changing artwork to test propagation.
+
+The connector retries an explicit File not found response from `read_sdk_documentation_topic` once. Persistent misses appear under `unavailable`. Automatic scans defer those topics for 30 seconds. Explicit topic requests can try them again immediately.
 
 ## Co-design
 
@@ -71,7 +95,7 @@ By default, `execute_script` returns a structured execution envelope rather than
 
 ## Script library and placed SVG workflows
 
-Version 1.1 adds workflow guidance and focused regression checks without new public tools or changes to the execution/transport contracts. Use `list_library_scripts`, inspect the exact title with `read_library_script`, execute reviewed self-contained source, and verify saved source after `save_script_to_library`. Listing format remains upstream plain text. Do not assume title splitting, overwrite semantics or bundle-aware invocation.
+For new dialog scripts, preview and save with `affinity_build_script`. For existing entries, use the app's library tools. Use `list_library_scripts`, inspect the exact title with `read_library_script`, execute reviewed self-contained source, and verify saved source after `save_script_to_library`. Listing format remains upstream plain text. Do not assume title splitting, overwrite semantics or bundle-aware invocation.
 
 `Environment.resources` exists in Affinity 3.3.3; its bundle was empty in the tested MCP context. Required resources and configuration must be checked before mutation. Reading and executing library source does not carry its associated bundle, including in native mode. MCP protocol-resource forwarding is a separate mechanism.
 

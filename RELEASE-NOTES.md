@@ -1,18 +1,18 @@
-# mcp.af 1.3.0 · Co-design in Affinity
+# mcp.af 1.4.0
 
-Select a design, try two editable variations, move the logo by hand, then ask your assistant to borrow one version’s crop while keeping the other version’s typography and your logo position.
+Create editable artwork, refine type and turn a repeat task into an Affinity script with its own settings dialog.
 
-## What's new
+## What’s new
 
-- Inspect the selected artwork with its bounds, neighbors, clipping, paint, stroke, effects and type runs. Check available fonts before changing a typeface.
-- Compare context, isolated artwork and full-spread PNG previews. Reuse a region to compare the same detail after editing.
-- Duplicate native objects, groups and artboards into editable directions. Apply focused changes with a dry run, property checks, optional pins, readback and grouped undo.
-- Search the running SDK by design vocabulary and symbol. Results show the current indexing coverage and where matching signatures came from.
-- Use bridge-owned tools when Affinity opens after your assistant. Upstream capabilities are checked when needed. Additional native tools may require the host to refresh its catalog.
-- Keep large text inventories manageable with byte budgets. Numbering now refuses linked frames. The explicit correction tool continues to support linked stories.
+- **Editable vectors.** Build rectangles, ellipses, stars, polygons, open paths, closed paths and cubic Bézier curves. Add artistic text in the same batch. Inspect the result or undo the batch in one step.
+- **Typography.** Format exact text ranges without replacing the surrounding copy. Adjust font, tracking, kerning, baseline offset, color, capitals, underline, strikeout and super/subscript. Full-story formatting adds alignment, spacing and indents.
+- **Reusable scripts.** Preview the complete source of a native dialog with text, number, choice and checkbox fields. Saving checks the preview digest, looks for a title collision and reads the saved source back. Saving does not execute the script.
+- **SDK research.** Consult the running SDK and optionally search shared hints using fixed generic questions. The free-text query stays local. Use `shared:false` to skip shared lookup.
+- **Native Symbols.** Find placed instances, duplicate them across artboards and opt into shared edits. On the tested build, creating a new definition still needs one Create action in the Symbols panel. The connector prepares and verifies the selection.
+- **Compatibility.** A transient missing SDK file gets one retry. Registration checks use the local marketplace filter when the host supports it. The skill prioritizes MCP and requests explicit permission before resorting to Computer Use.
 
-## Compatibility and limits
+## Install or update
 
-The existing plugin ID, endpoint settings, batch tools, native forwarding and script modes are retained. The linked-frame refusal is a deliberate safety change. Pins protect guarded design passes during one connection. They do not lock objects in Affinity. Preview export requires filesystem permission in Affinity. Complex paints and rich text can still use the live SDK.
+Choose the Windows x64, Windows ARM64 or Apple Silicon ZIP. Compare it with SHA256SUMS.txt. Follow INSTALL.md or UPDATING.md, restart Codex and open a new local task. Existing users keep the same plugin identity and profile. Download the platform package rather than a GitHub-generated repository snapshot.
 
-Choose the ZIP matching your computer, compare SHA-256 with the published checksums, and follow INSTALL.md or UPDATING.md. Restart Codex after registration. Windows x64 was exercised with Affinity 3.3.3.5004. Windows ARM64 and macOS Apple Silicon packages were checked as archives. See VALIDATION.md for scope.
+See [validation details](https://github.com/Stolgeth/mcp.af/blob/v1.4.0/VALIDATION.md) for native testing and platform limits.

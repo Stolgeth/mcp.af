@@ -1,20 +1,22 @@
-# mcp.af 1.3.0 validation
+# mcp.af 1.4.0 validation
 
-12 December 2026. Windows x64 native testing used Affinity 3.3.3.5004. The three desktop ZIPs bundle Node 24.21.0.
+19 December 2026. Native checks ran on Windows x64 with Affinity 3.3.4.5118 and bundled Node 24.21.0.
 
-| Check | Scope |
+| Area | Evidence |
 |---|---|
-| Automated tests | 32 passed. Includes late startup without a second tool list, SSE and Streamable HTTP, missing capabilities, pagination, stale identities, Unicode, PNG crop pixels and installer safeguards. |
-| Co-design | In disposable Affinity documents, inspected selection, neighbors, paint and installed fonts. Created editable copies, moved a logo independently, transferred an image frame from A to B and undid the transfer. Verified the logo move and unchanged source. |
-| Edits | Tested fill, stroke, weight, opacity, transforms, protected properties, dry run, stale-value refusal, font family, italics, size and tracking. Verified native artboard duplication and grouped undo. |
-| Visual checks | Exercised isolated and contextual previews, repeated a region after edits, checked dimensions, history and selection. Existing spread, selection and artboard render paths also ran. |
-| SDK discovery | Live searches located gradient, tracking, kerning and text-on-path wrappers or examples in the first three results. Signature indexing is incremental and scoped to the current connection. |
-| Production fixtures | 57 artboards and 171 text fields, linked-story numbering refusal, controlled linked corrections, ordinary document save and reopen, existing script-library readback, editable and embedded SVG checks. |
-| Upgrade | Windows x64 test profile upgraded from 1.2.0. Checked registration, cached files, repeat installation, moved extraction, disabled plugin detection, wrong profile and uninstall/reinstall. |
-| Distributions | Windows x64, Windows ARM64 and Apple Silicon archives checked for SHA-256 integrity, CPU type, dependency notices, required assets, matching portable payloads and private-file exclusions. |
+| Automated checks | 41 tests passed in the source suite and again with the packaged runtime and transport. Coverage includes input validation, dialog generation, malformed and stale writes, hint privacy and caching, library verification, symbols, packaging, discovery and connection recovery. |
+| Live SDK and hints | The packaged connector exposed 33 tools with the tested app. A local-only SDK lookup, a generic shared lookup and its cached result passed. |
+| Graphics | One insertion created seven editable objects on an artboard. Tests covered rectangle, ellipse, polygon, star, straight and cubic paths, and artistic text. Checks covered placement, color, stroke, stale targets and undo. |
+| Typography | Styled disjoint Unicode ranges after an emoji. Verified tracking, kerning, superscript, decoration, color, baseline offset, capitals, paragraph spacing, alignment and indents. Overlap and stale text were rejected. Repeating the same formatting added no history step. |
+| Reusable dialogs | Created native text, numeric, choice and checkbox controls. The harness supplied OK and Cancel results in place of manual clicks. The repeat script produced three correctly spaced copies in one undo step. A real script library save and exact source readback passed. Interactive rendering of the modal window was not independently verified. |
+| Design and production | Live tests covered matched PNG previews, protected edits, editable copies, crop transfer, selection and spread rendering, nested artwork, PNG and SVG export, save and reopen, native and embedded SVG, async execution, linked text, 57 artboards and 114 targeted corrections. |
+| Symbols | Preview development verified native detection, duplication on two artboards and shared child-fill propagation. The stable automated suite checked identification, placement preflight and creation guards. The native Create action was not repeated for the stable package. |
+| Installation | Windows x64 isolated profiles covered the 1.3.0 upgrade, actual registration and Affinity connectivity, repeated installation, disabled and missing cache entries, uninstall and recovery. Both skills passed validation. |
 
-## Boundaries
+## Other platforms
 
-Only the Windows x64 build ran natively for 1.3.0. No second Affinity build, ARM64 device or separate ChatGPT-only installation was available. Earlier platform tests do not establish native coverage for this version. Tests use synthetic documents and do not cover every font, color profile, effect, shared resource or object type.
+Windows ARM64 and Apple Silicon macOS packages received archive checks for CPU type, integrity, executable permissions where applicable, portable payload consistency, dependency notices and exclusion of private project files. Native execution of 1.4.0 on those platforms remains unverified.
 
-The bridge checks advertised capabilities at runtime. Unsupported edits can require a custom script or manual work. Pins are connection-local guards for the design edit tool. History grouping is not a transaction. Inspect uncertain results before issuing further changes. PNG previews need Affinity filesystem permission. The packages are unsigned.
+## Limits
+
+The app controls SDK capabilities and file, network and AI permissions. Only run reviewed library code. The bridge cannot guarantee full undo of external operations, automatic rollback or that a third-party script will work in every document. Native Symbol creation still requires the Symbols panel on the tested build. The studio workflow uses native controls and does not automate Affinity’s desktop interface.

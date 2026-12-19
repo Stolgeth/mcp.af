@@ -26,34 +26,34 @@ Use it for production tasks, repeated layouts and custom automation. General Aff
 
 Try asking:
 
-- “Check my document for typos and suggest corrections.”
+- “Make an editable sunburst, a curved underline and a title on this artboard.”
 - “Arrange my artboards and align their positions to whole pixels before export.”
-- “Organise my layers, put them in order, and give them clear names.”
+- “Make a reusable script with a dialog for copies, spacing and direction. Show me the source before saving.”
 
 <img width="612" height="973" alt="Image showing capabilities" src="https://github.com/user-attachments/assets/bfa8e22c-431d-40b9-a7db-aa4a7f1189a2" />
 
 
-## mcp.af 1.3
+## mcp.af 1.4
 
 **Free for personal and commercial use.** Includes the connector, an Affinity workflow skill and agent-guided installation instructions. Each desktop ZIP also includes its native Node runtime and required dependencies; no separate Node.js, npm or Git installation is needed.
 
-Download the current **1.3.0** package below. These verified ZIPs are also available in the repository file list. Older releases are retained in the [release archive](https://github.com/Stolgeth/mcp.af/releases) for rollback.
+Download the current **1.4.0** package below. These verified ZIPs are also available in the repository file list. Older releases are retained in the [release archive](https://github.com/Stolgeth/mcp.af/releases) for rollback.
 
 | Package | Computer | Validation |
 |---|---|---|
-| [mcp.af-1.3.0-windows-x64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.3.0-windows-x64.zip) | Windows x64 | Windows x64 validation details below |
-| [mcp.af-1.3.0-windows-arm64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.3.0-windows-arm64.zip) | Windows ARM64 | Native 1.0 operation confirmed by maintainer; 1.3 archive verification |
-| [mcp.af-1.3.0-macos-arm64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.3.0-macos-arm64.zip) | Apple Silicon Mac | Native 1.0 operation confirmed by maintainer; 1.3 archive verification |
+| [mcp.af-1.4.0-windows-x64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.4.0-windows-x64.zip) | Windows x64 | Windows x64 validation details below |
+| [mcp.af-1.4.0-windows-arm64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.4.0-windows-arm64.zip) | Windows ARM64 | Native 1.0 operation confirmed by maintainer; 1.4 archive verification |
+| [mcp.af-1.4.0-macos-arm64.zip](https://github.com/Stolgeth/mcp.af/raw/refs/heads/main/mcp.af-1.4.0-macos-arm64.zip) | Apple Silicon Mac | Native 1.0 operation confirmed by maintainer; 1.4 archive verification |
 
-Compare downloads with [SHA256SUMS.txt](https://github.com/Stolgeth/mcp.af/releases/download/v1.3.0/SHA256SUMS.txt).
+Compare downloads with [SHA256SUMS.txt](https://github.com/Stolgeth/mcp.af/releases/download/v1.4.0/SHA256SUMS.txt).
 
 See [VALIDATION.md](VALIDATION.md) for the exact checks and remaining limits.
 
 GitHub also displays automatic **“Source code”** ZIP/tar.gz links. These are snapshots of this public repository, not the private development sources. The v1.0.0 snapshot contains documentation and branding; the current main branch also contains the packaged installation ZIPs. For installation, choose the Windows or Mac download above.
 
-## New in 1.3
+## New in 1.4
 
-Inspect artwork with its visual context, create editable copies and compare the same detail before and after a revision. Protect properties during a design pass and search the live SDK using design terms. The existing artboard and text tools remain available. See the [release notes](RELEASE-NOTES.md) and [co-design examples](docs/TECHNICAL.md#co-design).
+Build editable shapes and Bézier paths, format individual words and paragraphs, and place linked Symbols. Preview reusable scripts with native dialogs before saving. For unfamiliar tasks, the connector can combine local SDK research with generic shared hint searches. Choose local-only research to skip the shared service. The existing artboard and text tools remain available. See the [release notes](RELEASE-NOTES.md) and [co-design examples](docs/TECHNICAL.md#co-design).
 
 ## Install with your assistant
 
@@ -77,7 +77,7 @@ You need Affinity running locally with its built-in MCP server enabled, a deskto
 
 The connector runs locally and connects to Affinity's local MCP server. Your documents remain native Affinity documents. Instructions and tool results are still processed by your assistant client and provider; a local connection does not make the AI conversation offline.
 
-mcp.af adds no hosted relay, background service or telemetry. Existing-document batch operations check their targets and read back results. Mutating calls are not automatically replayed after a lost connection. An interrupted Affinity operation may leave partial edits; compound commands provide undo grouping, not transactional rollback.
+Shared hint searches use generic questions through Affinity’s service. Ask for local-only SDK research to skip them. mcp.af adds no hosted relay, background service or telemetry. Existing-document batch operations check their targets and read back results. Mutating calls are not automatically replayed after a lost connection. An interrupted Affinity operation may leave partial edits; compound commands provide undo grouping, not transactional rollback.
 
 The workflow skill checks document units before correcting fractional pixel placement and preserves surrounding text formatting when applying targeted corrections. See the [technical reference](docs/TECHNICAL.md) for tool scope and configuration.
 

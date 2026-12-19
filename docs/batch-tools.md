@@ -1,5 +1,37 @@
 # Batch tools
 
+## Creative tools
+
+For both tools below use the active `document_session_uuid`, `spread_index` and `expected_history_position` from design inspection. Start with `dry_run:true`. A successful dry run changes no document state. On a failed write, inspect before doing anything else.
+
+### Editable vectors
+
+Pass an `items` array to `affinity_build_vectors`. Optionally pass an inspected artboard or layer target as `parent`. Omitting it inserts at the spread root. All coordinates use the spread. Shapes use top-left boxes. Stars and polygons start at twelve o’clock and rotate in degrees. Each batch supports 100 uniquely named objects and up to 4096 curve segments in total.
+
+```json
+[
+  {"kind":"ellipse","name":"Sun","box":{"x":80,"y":50,"width":120,"height":120},"fill":"#F9AC44"},
+  {"kind":"star","name":"Flash","center":{"x":245,"y":78},"vertices":8,"radius":38,"inner_ratio":0.55,"fill":"#21414C"},
+  {"kind":"path","name":"Wave","start":{"x":40,"y":185},"segments":[{"c1":{"x":110,"y":95},"c2":{"x":210,"y":240},"x":300,"y":140}],"stroke":"#21414C","stroke_width":5},
+  {"kind":"art_text","name":"Title","anchor":{"x":40,"y":245},"font_family":"Arial","font_size":36,"text":"Tide","fill":"#21414C"}
+]
+```
+
+For straight segments supply just x and y. To fill a path, use `closed:true`. A stroke requires both color and width. A polygon uses the same center, radius and vertex count fields as a star. Use six or eight hex digits in RGBA order. Check available font families first. The text anchor is a baseline point. Read measured bounds after insertion.
+
+### Advanced typography
+
+Pass one text `target` and a `ranges` array to `affinity_typeset`. Indices are zero-based Unicode code points with exclusive ends. For a story reading “A😀B Test 42”, the following changes only B and 42.
+
+```json
+[
+  {"begin":2,"end":3,"before":"B","set":{"italic":true,"tracking":0.04,"fill":"#B44942"}},
+  {"begin":9,"end":11,"before":"42","set":{"script":"Superscript"}}
+]
+```
+
+Set only intended properties. Other options include font family, size, kerning, vertical offset, no-break, capitals, underline and strikeout. Values use SDK units. For alignment, paragraph spacing or indents, use one range covering the full story. Inspect any affected Symbol first and set `allow_symbol_sync` only for intentional shared changes. Linked text needs a separate story-aware workflow. Check returned runs and a matched preview before accepting a revision.
+
 Each successful mutation returns counts, verification and history steps. Failures set `isError:true`. `dry_run:true` preflights existing-document batches without executing commands. Optional `expected_history_position` guards a previously inspected document. Geometry uses spread units; created documents use pixels at 72 DPI.
 
 ## New grid

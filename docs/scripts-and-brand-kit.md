@@ -1,5 +1,28 @@
 # Reusable scripts and placed SVG artwork
 
+## Configurable dialogs
+
+Start with `affinity_research` using subject `dialogs`. Inspect the current dialog module. Preview a complete library script with `affinity_build_script`. A small example asks for a label and count and displays them when the user confirms.
+
+```json
+{
+  "title":"Label preview",
+  "description":"Check the label and quantity before production.",
+  "group":"Print settings",
+  "fields":[
+    {"key":"label","kind":"text","label":"Label","initial":"Proof","required":true},
+    {"key":"copies","kind":"number","label":"Copies","min":1,"max":40,"integer":true,"initial":3},
+    {"key":"size","kind":"choice","label":"Paper","options":["A4","A3"],"initial":"A4"},
+    {"key":"marks","kind":"boolean","label":"Trim marks","initial":false}
+  ],
+  "body":"const {Application}=require('/application.js'); Application.alert(INPUT.label+' × '+INPUT.copies+' on '+INPUT.size+(INPUT.marks?' with trim marks':''));"
+}
+```
+
+Use 1–24 controls with unique identifiers. Provide number bounds and an initial value of the correct type. Numeric fields use a validated text box with a decimal point. Cancel exits before the script body. Invalid input stops execution. Use synchronous, self-contained code and check the active document, selection and permissions before editing. A syntax check cannot prove the SDK behavior or safety of a script.
+
+Only save when requested. After reviewing the preview, repeat the original request with `save_digest` equal to the returned `digest`. Saving checks for a title collision, writes once and compares the stored source. Choose a new title for a revision. On uncertainty, inspect the library before taking further action. Open the saved entry in the Scripts panel for interactive use.
+
 Use the existing tools; this workflow adds no library runner, bundle installer or Brand Kit API. Read the SDK preamble once per connection and only the relevant live modules. Reuse inspected source and documentation within the task.
 
 ## Reuse a library script
